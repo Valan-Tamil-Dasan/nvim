@@ -1,11 +1,9 @@
 return {
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
     opts = require "configs.conform",
   },
 
-  -- These are some examples, uncomment them if you want to see them work!
   {
     "neovim/nvim-lspconfig",
     config = function()
@@ -13,16 +11,46 @@ return {
     end,
   },
 
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
+  {
+    "A7lavinraj/assistant.nvim",
+    branch = "stable",
+    lazy = false,
+    keys = {
+      { "<leader>a", "<cmd>Assistant<cr>", desc = "Run Code (Assistant)" },
+    },
+    opts = {
+      commands = {
+        cpp = {
+          extension = "cpp",
+          template = "~/.config/nvim/templates/cpp.cpp",
+          compile = {
+            main = "g++",
+            args = {
+              "$FILENAME_WITH_EXTENSION",
+              "-std=gnu++17",
+              "-O2",
+              "-Wall",
+              "-Wextra",
+              "-o",
+              "$FILENAME_WITHOUT_EXTENSION",
+            },
+          },
+          execute = {
+            main = "./$FILENAME_WITHOUT_EXTENSION",
+            args = nil,
+          },
+        },
 
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+        python = {
+          extension = "py",
+          template = nil,
+          compile = nil,
+          execute = {
+            main = "python3",
+            args = { "$FILENAME_WITH_EXTENSION" },
+          },
+        },
+      },
+    },
+  },
 }
